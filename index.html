@@ -1,0 +1,268 @@
+<title>Maigida Explainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single centered column, blueprint bands; drafting-grid hero, mono kickers, hairline frames + crosshairs (3 motifs). */
+:root{
+  --dt-ink:#14243B; --dt-ink-2:#24405F; --dt-delta:#D85028; --dt-delta-deep:#B23E1C;
+  --dt-cyan:#3E96BC; --dt-maple:#B21E28; --dt-graphite:#686868;
+  --dt-paper:#F2F0E9; --dt-paper-raised:#F8F6F0; --dt-paper-sunken:#ECE9E0;
+  --dt-stone:#E2DED3; --dt-stone-strong:#CFC9BB;
+  --dt-text-muted:#3D5170; --dt-text-faint:#6B7A90;
+  --dt-grid:rgba(20,36,59,.055);
+  --dt-font-display:'Spectral',Georgia,'Times New Roman',serif;
+  --dt-font-body:'Archivo',system-ui,-apple-system,sans-serif;
+  --dt-font-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --dt-radius:3px; --dt-container:1080px; --dt-container-sm:68ch;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --dt-ink:#EDE7D9; --dt-ink-2:#D8D2C4; --dt-delta:#E86A3C; --dt-delta-deep:#D85028;
+    --dt-cyan:#5AA8CC; --dt-maple:#D43A42; --dt-graphite:#9AA0A8;
+    --dt-paper:#0F1A26; --dt-paper-raised:#162434; --dt-paper-sunken:#0B141E;
+    --dt-stone:#2A3A4E; --dt-stone-strong:#3A4C62;
+    --dt-text-muted:#B8C0CC; --dt-text-faint:#8A94A2;
+    --dt-grid:rgba(237,231,217,.05);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --dt-ink:#EDE7D9; --dt-ink-2:#D8D2C4; --dt-delta:#E86A3C; --dt-delta-deep:#D85028;
+  --dt-cyan:#5AA8CC; --dt-maple:#D43A42; --dt-graphite:#9AA0A8;
+  --dt-paper:#0F1A26; --dt-paper-raised:#162434; --dt-paper-sunken:#0B141E;
+  --dt-stone:#2A3A4E; --dt-stone-strong:#3A4C62;
+  --dt-text-muted:#B8C0CC; --dt-text-faint:#8A94A2;
+  --dt-grid:rgba(237,231,217,.05);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--dt-paper); color:var(--dt-ink);
+  font-family:var(--dt-font-body); font-size:16px; line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 64px;
+}
+.wrap{max-width:var(--dt-container); margin:0 auto}
+.prose{max-width:var(--dt-container-sm)}
+h1,h2,h3{font-family:var(--dt-font-display); font-weight:600; line-height:1.12; letter-spacing:-.015em; text-wrap:balance; margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.4rem)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+h3{font-size:1.15rem; font-family:var(--dt-font-body); font-weight:700; letter-spacing:0}
+p{margin:0 0 1em}
+.kicker{font-family:var(--dt-font-mono); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--dt-delta); margin:0 0 14px}
+.kicker.faint{color:var(--dt-text-faint)}
+.muted{color:var(--dt-text-muted)}
+.faint{color:var(--dt-text-faint)}
+.mono{font-family:var(--dt-font-mono)}
+section{padding-block:56px}
+.entablature{border-top:1px solid var(--dt-stone); box-shadow:0 3px 0 -2px var(--dt-ink); padding-top:22px; margin-top:6px}
+/* hero */
+.hero{
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 72px); padding-bottom:64px;
+  background-color:var(--dt-paper);
+  background-image:linear-gradient(var(--dt-grid) 1px,transparent 1px),linear-gradient(90deg,var(--dt-grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  border-bottom:1px solid var(--dt-stone);
+}
+.hero .wrap{position:relative}
+.hero h1{margin:0 0 18px}
+.hero .sub{font-size:1.12rem; max-width:60ch; color:var(--dt-text-muted)}
+.brandline{display:flex; align-items:center; gap:10px; margin-bottom:28px; font-family:var(--dt-font-mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dt-text-faint)}
+.delta-mark{width:22px; height:20px; flex:0 0 auto}
+/* framed panel + crosshairs */
+.frame{position:relative; border:1.5px solid var(--dt-ink); border-radius:var(--dt-radius); background:var(--dt-paper-raised); padding:26px}
+.frame::before,.frame::after{content:""; position:absolute; width:12px; height:12px; pointer-events:none}
+.frame::before{top:-6px; left:-6px; border-top:1px solid var(--dt-stone-strong); border-left:1px solid var(--dt-stone-strong)}
+.frame::after{bottom:-6px; right:-6px; border-bottom:1px solid var(--dt-stone-strong); border-right:1px solid var(--dt-stone-strong)}
+/* three parts */
+.parts{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--dt-stone); border-radius:var(--dt-radius); overflow:hidden; margin-top:26px}
+.part{padding:24px; background:var(--dt-paper-raised); border-left:1px solid var(--dt-stone); min-width:0}
+.part:first-child{border-left:none}
+.part .num{font-family:var(--dt-font-mono); font-size:.72rem; letter-spacing:.16em; color:var(--dt-delta); text-transform:uppercase}
+.part h3{margin:10px 0 8px}
+.part p{font-size:.95rem; color:var(--dt-text-muted); margin:0}
+.part .tag{display:inline-block; margin-top:14px; font-family:var(--dt-font-mono); font-size:.7rem; letter-spacing:.08em; padding:3px 9px; border-radius:999px; background:var(--dt-paper-sunken); color:var(--dt-text-faint); border:1px solid var(--dt-stone)}
+/* diagram */
+.diagram{margin-top:30px; overflow-x:auto}
+.diagram svg{display:block; width:100%; height:auto; max-width:100%}
+/* example flow */
+.flow{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; margin-top:22px}
+.step{flex:1 1 150px; min-width:0; border:1px solid var(--dt-stone); border-radius:var(--dt-radius); background:var(--dt-paper-raised); padding:16px}
+.step .s-idx{font-family:var(--dt-font-mono); font-size:.7rem; color:var(--dt-cyan); letter-spacing:.1em}
+.step p{font-size:.9rem; margin:8px 0 0; color:var(--dt-text-muted)}
+.step.hit{border-color:var(--dt-delta); box-shadow:inset 0 0 0 1px var(--dt-delta)}
+.step.hit .s-idx{color:var(--dt-delta)}
+/* table */
+.tbl-wrap{overflow-x:auto; margin-top:22px; border:1px solid var(--dt-stone); border-radius:var(--dt-radius)}
+table{width:100%; border-collapse:collapse; font-size:.92rem; min-width:520px}
+th{font-family:var(--dt-font-mono); font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; text-align:left; background:var(--dt-paper-sunken); color:var(--dt-ink); padding:11px 14px; border-bottom:1px solid var(--dt-stone)}
+td{padding:11px 14px; border-bottom:1px solid var(--dt-stone); color:var(--dt-text-muted); vertical-align:top}
+tr:last-child td{border-bottom:none}
+td .yes{color:var(--dt-cyan); font-family:var(--dt-font-mono); font-size:.8rem}
+td .no{color:var(--dt-text-faint); font-family:var(--dt-font-mono); font-size:.8rem}
+/* tiers */
+.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--dt-stone); border-radius:var(--dt-radius); overflow:hidden; margin-top:22px}
+.tier{padding:22px; border-left:1px solid var(--dt-stone); background:var(--dt-paper-raised); min-width:0}
+.tier:first-child{border-left:none}
+.tier.feat{background:var(--dt-ink); color:var(--dt-paper)}
+.tier.feat .t-name,.tier.feat p{color:var(--dt-paper)}
+.tier .t-name{font-family:var(--dt-font-mono); font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--dt-delta)}
+.tier.feat .t-name{color:var(--dt-delta)}
+.tier p{font-size:.9rem; color:var(--dt-text-muted); margin:10px 0 0}
+/* navy band */
+.band{background:var(--dt-ink); color:var(--dt-paper); border-radius:var(--dt-radius); padding:34px; margin-top:26px}
+.band h3{color:var(--dt-paper); font-family:var(--dt-font-display); font-weight:600; font-size:1.3rem}
+.band p{color:var(--dt-paper); opacity:.85; margin:10px 0 0; max-width:64ch}
+/* footer */
+footer{border-top:1px solid var(--dt-stone); margin-top:56px; padding-top:26px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between}
+.chip{display:inline-flex; align-items:center; gap:7px; font-family:var(--dt-font-mono); font-size:.72rem; letter-spacing:.06em; color:var(--dt-maple); border:1px solid var(--dt-maple); border-radius:999px; padding:4px 12px; background:var(--dt-paper)}
+.foot-meta{font-family:var(--dt-font-mono); font-size:.72rem; color:var(--dt-text-faint); letter-spacing:.06em}
+@media (max-width:720px){
+  .parts,.tiers{grid-template-columns:1fr}
+  .part,.tier{border-left:none; border-top:1px solid var(--dt-stone)}
+  .part:first-child,.tier:first-child{border-top:none}
+  section{padding-block:40px}
+}
+</style>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="brandline">
+      <svg class="delta-mark" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 2 L22 20 L2 20 Z" fill="none" stroke="var(--dt-delta)" stroke-width="2"/><path d="M12 7 L18.5 18 L5.5 18 Z" fill="none" stroke="var(--dt-delta)" stroke-width="1.2" opacity=".55"/></svg>
+      Delta Telematics &nbsp;·&nbsp; Security
+    </div>
+    <p class="kicker">Product explainer / Maigida</p>
+    <h1>Every agent in your house, governed.</h1>
+    <p class="sub">Maigida is a security layer that knows <strong>who is doing what</strong> on your servers — a human admin, an automated script, your own AI helper, or an intruder's AI agent — and can <strong>stop any of them in one step</strong>.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <p class="kicker">01 / The problem</p>
+    <h2 class="entablature">AI intruders chain the things you left broken.</h2>
+    <div class="prose" style="margin-top:18px">
+      <p class="muted">An AI-driven intruder logs in with a stolen key and chains together known weaknesses — an old key nobody rotated, a password hardcoded in a config file, an account nobody remembers — reaching admin access in hours. The FBI's <span class="mono">ARTEX</span> alert (Nov 13, 2026) describes exactly this: no zero-days, just known flaws chained at machine speed.</p>
+      <p class="muted">Maigida's answer is not a smarter alarm. It is to <strong>close those broken things</strong> and make every actor <strong>identifiable and stoppable</strong>.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">02 / How it works</p>
+    <h2 class="entablature">Three parts.</h2>
+    <div class="parts">
+      <div class="part">
+        <div class="num">△ Part one</div>
+        <h3>A name tag on every action</h3>
+        <p>Every login is tied to a specific key, and everything it does afterward — across all your servers — is tied back to it. An action on server 40 traces to the key that entered at server 1.</p>
+        <span class="tag">credential ledger</span>
+      </div>
+      <div class="part">
+        <div class="num">△ Part two</div>
+        <h3>Tripwires</h3>
+        <p>Fake keys, files and instructions planted where no real admin would go. Touch one and you are hostile by definition — stopped instantly. One kind is text an AI agent follows but a human ignores.</p>
+        <span class="tag">canaries</span>
+      </div>
+      <div class="part">
+        <div class="num">△ Part three</div>
+        <h3>A stop button</h3>
+        <p>Revoke a key everywhere, block a source, freeze a container, end a session — reversible, one step. For "suspicious but not certain," slow the session and ask for a second factor instead of locking anyone out.</p>
+        <span class="tag">containment + friction</span>
+      </div>
+    </div>
+
+    <div class="frame diagram" style="margin-top:30px">
+      <svg viewBox="0 0 960 230" role="img" aria-label="Flow: a login is attributed to a credential, observed and tripwired, then contained.">
+        <defs>
+          <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="var(--dt-cyan)"/></marker>
+        </defs>
+        <!-- nodes -->
+        <g font-family="IBM Plex Mono, monospace" font-size="13">
+          <rect x="20" y="70" width="180" height="90" rx="3" fill="var(--dt-paper)" stroke="var(--dt-ink)" stroke-width="1.5"/>
+          <text x="110" y="105" text-anchor="middle" fill="var(--dt-ink)" font-weight="500">LOGIN</text>
+          <text x="110" y="128" text-anchor="middle" fill="var(--dt-text-faint)" font-size="11">key + audit session</text>
+
+          <rect x="270" y="70" width="180" height="90" rx="3" fill="var(--dt-paper)" stroke="var(--dt-ink)" stroke-width="1.5"/>
+          <text x="360" y="100" text-anchor="middle" fill="var(--dt-ink)" font-weight="500">ATTRIBUTED</text>
+          <text x="360" y="122" text-anchor="middle" fill="var(--dt-text-faint)" font-size="11">name tag ledger</text>
+          <text x="360" y="140" text-anchor="middle" fill="var(--dt-cyan)" font-size="11">stitched across nodes</text>
+
+          <rect x="520" y="70" width="180" height="90" rx="3" fill="var(--dt-paper)" stroke="var(--dt-cyan)" stroke-width="1.5"/>
+          <text x="610" y="100" text-anchor="middle" fill="var(--dt-ink)" font-weight="500">OBSERVE / TRIP</text>
+          <text x="610" y="122" text-anchor="middle" fill="var(--dt-text-faint)" font-size="11">canaries + signals</text>
+          <text x="610" y="140" text-anchor="middle" fill="var(--dt-cyan)" font-size="11">out-of-place key</text>
+
+          <rect x="770" y="70" width="170" height="90" rx="3" fill="var(--dt-delta)" stroke="var(--dt-delta-deep)" stroke-width="1.5"/>
+          <text x="855" y="100" text-anchor="middle" fill="var(--dt-paper)" font-weight="500">CONTAIN</text>
+          <text x="855" y="122" text-anchor="middle" fill="var(--dt-paper)" font-size="11" opacity=".9">revoke · freeze</text>
+          <text x="855" y="140" text-anchor="middle" fill="var(--dt-paper)" font-size="11" opacity=".9">reversible · ~1s</text>
+        </g>
+        <!-- wires -->
+        <g stroke="var(--dt-cyan)" stroke-width="1.5" fill="none">
+          <line x1="200" y1="115" x2="262" y2="115" marker-end="url(#arw)"/>
+          <line x1="450" y1="115" x2="512" y2="115" marker-end="url(#arw)"/>
+          <line x1="700" y1="115" x2="762" y2="115" marker-end="url(#arw)"/>
+        </g>
+        <text x="480" y="205" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--dt-text-faint)">friction (slow + step-up) sits between observe and contain — fail to friction, not lockout</text>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">03 / An example</p>
+    <h2 class="entablature">A stolen key, stopped in about a second.</h2>
+    <div class="flow">
+      <div class="step"><div class="s-idx">STEP 1</div><p>An intruder's AI agent logs into one server with a stolen key.</p></div>
+      <div class="step hit"><div class="s-idx">STEP 2 · TRIP</div><p>It reads a fake "backup credentials" file — a tripwire.</p></div>
+      <div class="step"><div class="s-idx">STEP 3</div><p>Maigida traces the trail back to the stolen key.</p></div>
+      <div class="step"><div class="s-idx">STEP 4</div><p>It revokes that key on every server and freezes the session — before the agent hops further.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">04 / Where it runs</p>
+    <h2 class="entablature">The sensor lives inside Linux.</h2>
+    <p class="muted prose" style="margin-top:18px">Maigida uses eBPF, a sensor built into the Linux kernel, so it does not care what is underneath. If it is Linux, the sensor works.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Platform</th><th>Works?</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>VMware / vSphere</td><td><span class="yes">YES</span></td><td>Inside each Linux VM; no vCenter integration needed.</td></tr>
+          <tr><td>OpenStack</td><td><span class="yes">YES</span></td><td>Inside each Linux instance.</td></tr>
+          <tr><td>Kubernetes</td><td><span class="yes">YES · node</span></td><td>One sensor per node sees all pods; identity + freezing need a Kubernetes adapter.</td></tr>
+          <tr><td>Bare metal / cloud VPS</td><td><span class="yes">YES</span></td><td>The native case.</td></tr>
+          <tr><td>Windows</td><td><span class="no">NO</span></td><td>Linux-only by design.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="band">
+      <h3>Internal and air-gapped networks.</h3>
+      <p>Maigida is self-contained — a collector plus node agents on your private network, no cloud dependency. The optional AI judgment uses a local model, so nothing leaves the network. The name-tag, tripwire and stop-button layers work fully offline. A strong fit for internal VMware and OpenStack estates the enterprise cloud-identity vendors do not cover.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">05 / Packaging</p>
+    <h2 class="entablature">Three tiers.</h2>
+    <div class="tiers">
+      <div class="tier"><div class="t-name">Observe</div><p>Sensors, the credential ledger, and canaries in alert-only mode. See who is doing what.</p></div>
+      <div class="tier feat"><div class="t-name">Protect</div><p>Reflex containment, friction, short-lived credentials, and exposure validation. Close the chainable weaknesses and stop intruders.</p></div>
+      <div class="tier"><div class="t-name">Govern</div><p>Sanctioned-agent registry, scoped identity, kill switch, and compliance mapping. Govern your own AI agents at scale.</p></div>
+    </div>
+    <p class="faint mono" style="margin-top:18px; font-size:.78rem">Built in Rust · Phase 0 validation in progress · standards-based (IETF AAuth, OWASP NHI Top 10)</p>
+  </section>
+
+  <footer>
+    <div class="brandline" style="margin:0">
+      <svg class="delta-mark" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 2 L22 20 L2 20 Z" fill="none" stroke="var(--dt-delta)" stroke-width="2"/></svg>
+      Delta Telematics Canada Inc.
+    </div>
+    <span class="chip">Hosted in Canada 🇨🇦</span>
+    <span class="foot-meta">Maigida · master of the house</span>
+  </footer>
+
+</div>
